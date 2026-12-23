@@ -1,0 +1,29 @@
+=== NVIDIA-SMI ===
+Tue Dec 22 23:05:55 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 617.42                 KMD Version: 617.42        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 ...  WDDM  |   00000000:01:00.0  On |                  N/A |
+| N/A   63C    P0             18W /  120W |    2698MiB /   8188MiB |     31%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
+
+=== Python & Deep Learning Stack (pytorch_env) ===
+OS: Windows-10-10.0.26300-SP0
+Python: 3.10.22 | packaged by Anaconda, Inc. | (main, Oct 29 2026, 20:28:38) [MSC v.1942 64 bit (AMD64)]
+torch: 2.5.1+cu121
+cuda_version: 12.1
+cuda_available: True
+device_name: NVIDIA GeForce RTX 4060 Laptop GPU
+numpy: 2.2.5
+pandas: 2.3.3
+scipy: 1.15.3
+scikit-learn: 1.7.1
+matplotlib: 3.10.9
+
+注：为保护本机隐私，已省略与实验无关的进程列表；显卡、驱动与软件栈信息保持原始导出内容。

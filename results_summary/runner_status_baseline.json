@@ -1,0 +1,78 @@
+{
+  "suite": "baseline",
+  "timestamp": "2026-12-22T18:25:37.367584",
+  "records": [
+    {
+      "job": "baseline_DLinear_T96_s2021",
+      "status": "ok",
+      "wall_s": 28.88,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T96_s2021.log"
+    },
+    {
+      "job": "baseline_DLinear_T96_s2022",
+      "status": "ok",
+      "wall_s": 24.8,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T96_s2022.log"
+    },
+    {
+      "job": "baseline_DLinear_T96_s2023",
+      "status": "ok",
+      "wall_s": 28.43,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T96_s2023.log"
+    },
+    {
+      "job": "baseline_DLinear_T192_s2021",
+      "status": "ok",
+      "wall_s": 30.79,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T192_s2021.log"
+    },
+    {
+      "job": "baseline_DLinear_T192_s2022",
+      "status": "ok",
+      "wall_s": 18.24,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T192_s2022.log"
+    },
+    {
+      "job": "baseline_DLinear_T192_s2023",
+      "status": "ok",
+      "wall_s": 23.38,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T192_s2023.log"
+    },
+    {
+      "job": "baseline_DLinear_T336_s2021",
+      "status": "ok",
+      "wall_s": 25.04,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T336_s2021.log"
+    },
+    {
+      "job": "baseline_DLinear_T336_s2022",
+      "status": "ok",
+      "wall_s": 24.53,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T336_s2022.log"
+    },
+    {
+      "job": "baseline_DLinear_T336_s2023",
+      "status": "ok",
+      "wall_s": 21.48,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T336_s2023.log"
+    },
+    {
+      "job": "baseline_DLinear_T720_s2021",
+      "status": "ok",
+      "wall_s": 22.43,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T720_s2021.log"
+    },
+    {
+      "job": "baseline_DLinear_T720_s2022",
+      "status": "ok",
+      "wall_s": 24.38,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T720_s2022.log"
+    },
+    {
+      "job": "baseline_DLinear_T720_s2023",
+      "status": "ok",
+      "wall_s": 24.24,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\baseline\\baseline_DLinear_T720_s2023.log"
+    }
+  ]
+}

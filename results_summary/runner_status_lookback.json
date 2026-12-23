@@ -1,0 +1,54 @@
+{
+  "suite": "lookback",
+  "timestamp": "2026-12-22T21:21:07.274109",
+  "records": [
+    {
+      "job": "lookback_TF_L48_P1_T96_s2021",
+      "status": "ok",
+      "wall_s": 263.36,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\lookback\\lookback_TF_L48_P1_T96_s2021.log"
+    },
+    {
+      "job": "lookback_DL_L48_T96_s2021",
+      "status": "ok",
+      "wall_s": 15.08,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\lookback\\lookback_DL_L48_T96_s2021.log"
+    },
+    {
+      "job": "lookback_TF_L192_P4_T96_s2021",
+      "status": "ok",
+      "wall_s": 257.64,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\lookback\\lookback_TF_L192_P4_T96_s2021.log"
+    },
+    {
+      "job": "lookback_DL_L192_T96_s2021",
+      "status": "ok",
+      "wall_s": 15.11,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\lookback\\lookback_DL_L192_T96_s2021.log"
+    },
+    {
+      "job": "lookback_TF_L336_P7_T96_s2021",
+      "status": "ok",
+      "wall_s": 253.76,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\lookback\\lookback_TF_L336_P7_T96_s2021.log"
+    },
+    {
+      "job": "lookback_DL_L336_T96_s2021",
+      "status": "ok",
+      "wall_s": 14.74,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\lookback\\lookback_DL_L336_T96_s2021.log"
+    },
+    {
+      "job": "lookback_TF_L512_P16_T96_s2021",
+      "status": "ok",
+      "wall_s": 121.39,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\lookback\\lookback_TF_L512_P16_T96_s2021.log"
+    },
+    {
+      "job": "lookback_DL_L512_T96_s2021",
+      "status": "ok",
+      "wall_s": 16.44,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\lookback\\lookback_DL_L512_T96_s2021.log"
+    }
+  ]
+}

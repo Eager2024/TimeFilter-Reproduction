@@ -1,0 +1,111 @@
+# Job: baseline_DLinear_T336_s2021
+# Time: 2026-12-22T18:23:15.251918
+# Cmd: D:\anaconda\envs\pytorch_env\python.exe -u D:\学校资料\学习\机器学习\TimeFilter期末大作业\03_代码\TimeFilter-Reproduction\run.py --task_name long_term_forecast --is_training 1 --root_path D:\学校资料\学习\机器学习\TimeFilter期末大作业\03_代码\TimeFilter-Reproduction\data --data_path ETTh1.csv --model_id ETTh1_96_336 --model DLinear --data ETTh1 --features M --seq_len 96 --label_len 48 --pred_len 336 --moving_avg 25 --enc_in 7 --dec_in 7 --c_out 7 --des Base_DLinear --learning_rate 0.005 --batch_size 32 --train_epochs 10 --patience 3 --lradj type1 --num_workers 0 --itr 1 --seed 2021 --output_dir D:\学校资料\学习\机器学习\TimeFilter期末大作业\03_代码\TimeFilter-Reproduction\results --result_txt D:\学校资料\学习\机器学习\TimeFilter期末大作业\03_代码\TimeFilter-Reproduction\result_long_term_forecast.txt --save_preds --early_stop
+
+Random seed set to: 2021 (deterministic=False)
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh1_96_336        Model:              DLinear             
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          D:\学校资料\学习\机器学习\TimeFilter期末大作业\03_代码\TimeFilter-Reproduction\data
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            4                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+  Output Attention:   0                   
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.005               
+  Des:                Base_DLinear        Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+>>>>>>>start training : long_term_forecast_ETTh1_96_336_DLinear_ETTh1_ftM_sl96_ll48_pl336_dm512_nh4_el2_dl1_df2048_fc1_ebtimeF_dtTrue_Base_DLinear_s2021_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2545
+test 2545
+Model params: total=65,184, trainable=65,184 | init_sha256=a40ecafb5db800d4
+	iters: 100, epoch: 1 | loss: 0.5489277
+	speed: 0.0357s/iter; left time: 88.1312s
+	iters: 200, epoch: 1 | loss: 0.6020958
+	speed: 0.0064s/iter; left time: 15.1037s
+Epoch: 1 cost time: 1.8976006507873535
+Epoch: 1, Steps: 257 | Train Loss: 0.4786558 Vali Loss: 1.1297457 Test Loss: 0.5070571
+Validation loss decreased (inf --> 1.129746).  Saving model ...
+Updating learning rate to 0.005
+	iters: 100, epoch: 2 | loss: 0.3755788
+	speed: 0.0159s/iter; left time: 35.1076s
+	iters: 200, epoch: 2 | loss: 0.4294309
+	speed: 0.0058s/iter; left time: 12.2254s
+Epoch: 2 cost time: 1.5647046566009521
+Epoch: 2, Steps: 257 | Train Loss: 0.4724940 Vali Loss: 1.2127846 Test Loss: 0.4853657
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0025
+	iters: 100, epoch: 3 | loss: 0.4394347
+	speed: 0.0139s/iter; left time: 27.2536s
+	iters: 200, epoch: 3 | loss: 0.4516062
+	speed: 0.0056s/iter; left time: 10.4119s
+Epoch: 3 cost time: 1.4382524490356445
+Epoch: 3, Steps: 257 | Train Loss: 0.4645860 Vali Loss: 1.1416309 Test Loss: 0.4847024
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00125
+	iters: 100, epoch: 4 | loss: 0.3989709
+	speed: 0.0141s/iter; left time: 23.9929s
+	iters: 200, epoch: 4 | loss: 0.5197501
+	speed: 0.0057s/iter; left time: 9.0950s
+Epoch: 4 cost time: 1.4600474834442139
+Epoch: 4, Steps: 257 | Train Loss: 0.4601242 Vali Loss: 1.0854697 Test Loss: 0.4909833
+Validation loss decreased (1.129746 --> 1.085470).  Saving model ...
+Updating learning rate to 0.000625
+	iters: 100, epoch: 5 | loss: 0.4998227
+	speed: 0.0139s/iter; left time: 20.0352s
+	iters: 200, epoch: 5 | loss: 0.4434221
+	speed: 0.0059s/iter; left time: 7.8823s
+Epoch: 5 cost time: 1.4972879886627197
+Epoch: 5, Steps: 257 | Train Loss: 0.4574052 Vali Loss: 1.1081041 Test Loss: 0.4798655
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0003125
+	iters: 100, epoch: 6 | loss: 0.5233839
+	speed: 0.0145s/iter; left time: 17.1774s
+	iters: 200, epoch: 6 | loss: 0.4670983
+	speed: 0.0058s/iter; left time: 6.3405s
+Epoch: 6 cost time: 1.4780445098876953
+Epoch: 6, Steps: 257 | Train Loss: 0.4561714 Vali Loss: 1.1323607 Test Loss: 0.4742379
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00015625
+	iters: 100, epoch: 7 | loss: 0.4102223
+	speed: 0.0133s/iter; left time: 12.3599s
+	iters: 200, epoch: 7 | loss: 0.4798456
+	speed: 0.0060s/iter; left time: 4.9584s
+Epoch: 7 cost time: 1.4753167629241943
+Epoch: 7, Steps: 257 | Train Loss: 0.4556168 Vali Loss: 1.1148345 Test Loss: 0.4760843
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh1_96_336_DLinear_ETTh1_ftM_sl96_ll48_pl336_dm512_nh4_el2_dl1_df2048_fc1_ebtimeF_dtTrue_Base_DLinear_s2021_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+mse:0.49073514342308044, mae:0.46654781699180603

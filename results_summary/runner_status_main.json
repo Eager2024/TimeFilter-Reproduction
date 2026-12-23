@@ -1,0 +1,42 @@
+{
+  "suite": "main",
+  "timestamp": "2026-12-22T19:35:11.239279",
+  "records": [
+    {
+      "job": "main_TF_T336_s2021",
+      "status": "ok",
+      "wall_s": 360.99,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\main\\main_TF_T336_s2021.log"
+    },
+    {
+      "job": "main_TF_T336_s2022",
+      "status": "ok",
+      "wall_s": 355.8,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\main\\main_TF_T336_s2022.log"
+    },
+    {
+      "job": "main_TF_T336_s2023",
+      "status": "ok",
+      "wall_s": 258.72,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\main\\main_TF_T336_s2023.log"
+    },
+    {
+      "job": "main_TF_T720_s2021",
+      "status": "ok",
+      "wall_s": 238.16,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\main\\main_TF_T720_s2021.log"
+    },
+    {
+      "job": "main_TF_T720_s2022",
+      "status": "ok",
+      "wall_s": 237.09,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\main\\main_TF_T720_s2022.log"
+    },
+    {
+      "job": "main_TF_T720_s2023",
+      "status": "ok",
+      "wall_s": 236.65,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\main\\main_TF_T720_s2023.log"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "suite": "ablation",
+  "timestamp": "2026-12-22T21:29:06.550611",
+  "records": [
+    {
+      "job": "Abl_StaticRoute_T96_s2021",
+      "status": "ok",
+      "wall_s": 239.47,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\ablation\\Abl_StaticRoute_T96_s2021.log"
+    },
+    {
+      "job": "Abl_StaticRoute_T192_s2021",
+      "status": "ok",
+      "wall_s": 239.55,
+      "log_path": "D:\\学校资料\\学习\\机器学习\\TimeFilter期末大作业\\04_实验记录\\raw_logs\\ablation\\Abl_StaticRoute_T192_s2021.log"
+    }
+  ]
+}
