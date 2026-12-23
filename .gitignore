@@ -221,3 +221,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Reproduction artifacts
+# Keep code, logs, result_*.txt and figures in the personal snapshot.
+# Ignore model weights, raw datasets, prediction arrays, caches and local environments.
+checkpoints/
+results/
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+__pycache__/
+*.pyc
+*.tmp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+data/*.csv
+data/*.npz
+data/*.txt
+wheels/
+venv/
+.venv/
+pytorch_env/
+
+# The standard Python template above ignores *.log; the handoff requires
+# the original training logs, so re-include them explicitly.
+!logs/
+!logs/*.log
+

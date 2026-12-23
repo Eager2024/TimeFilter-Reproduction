@@ -1,0 +1,208 @@
+{
+  "schema": "timefilter-handoff-validation-v1",
+  "all_passed": true,
+  "checked_formal_logs": 18,
+  "checked_smoke_logs": 1,
+  "raw_result_metric_rows": 19,
+  "formal_seed_rows": 18,
+  "summary_rows": 6,
+  "checks": [
+    "all 19 logs decode as UTF-16 and contain expected epoch count (1 smoke, 10 each formal)",
+    "every log has one final mse/mae line exactly equal to result_long_term_forecast.txt",
+    "seed_results.csv 18 rows match raw result text within relative tolerance 1e-10",
+    "summary CSV means/sample SDs (ddof=1) and paper references match per-seed rows"
+  ],
+  "limits": "No pred.npy/true.npy exists; MSE/MAE were not independently recomputed from predictions.",
+  "logs": [
+    {
+      "log": "logs/smoke_etth1_96.log",
+      "bytes": 6236,
+      "sha256": "a0e833f028ed1766f190ce760f44c37ca884f9c5703f12e7d9e329f205845a28",
+      "expected_epochs": 1,
+      "observed_epochs": 1,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.38873180747032166,
+      "test_mae": 0.3994860351085663
+    },
+    {
+      "log": "logs/timefilter_etth1_96_20261220_182305.log",
+      "bytes": 13676,
+      "sha256": "5b6f45874aaa8d822cc0b43dcf64455d96a40c97c24d7ceab37489ddf379d81c",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.36915522813796997,
+      "test_mae": 0.39356109499931335
+    },
+    {
+      "log": "logs/timefilter_etth1_192_20261220_182630.log",
+      "bytes": 13684,
+      "sha256": "57f839060d215fc587e1329af7b38c56cc7e30643dd0a4d454b189768f5767eb",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.4121958315372467,
+      "test_mae": 0.42006438970565796
+    },
+    {
+      "log": "logs/wofilter_etth1_96_20261220_183008.log",
+      "bytes": 13706,
+      "sha256": "7659818b45597a3d9f73b076183d967273ee854331cb8dc90e9519b58b39a575",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.3776681423187256,
+      "test_mae": 0.3962639272212982
+    },
+    {
+      "log": "logs/wofilter_etth1_192_20261220_183238.log",
+      "bytes": 13716,
+      "sha256": "d62ce7de9566b95114fa771ab445527482b544ad0063cfbd941b013bee3c0dda",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.42924338579177856,
+      "test_mae": 0.42598530650138855
+    },
+    {
+      "log": "logs/dlinear_etth1_96_20261220_183510.log",
+      "bytes": 13620,
+      "sha256": "36038914eb919ffa73414b8f3d417f0abafdbe4e05cd6a49e61d0218e33c317b",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.3880232572555542,
+      "test_mae": 0.4019242525100708
+    },
+    {
+      "log": "logs/dlinear_etth1_192_20261220_183529.log",
+      "bytes": 13628,
+      "sha256": "0c1ecbea9b5c3ef3ceada2676eb289de68b64cd55c9c4caa80dbff58aebc5365",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.4379323422908783,
+      "test_mae": 0.4327860474586487
+    },
+    {
+      "log": "logs/timefilter_etth1_96_s2022_20261223_154932.log",
+      "bytes": 13780,
+      "sha256": "436f21d19aa926eeb2fa62a3d1bd8ca5a27e3d00e2bba44e17e80a6a2a3b65ed",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.380664587020874,
+      "test_mae": 0.3960038423538208
+    },
+    {
+      "log": "logs/timefilter_etth1_192_s2022_20261223_155306.log",
+      "bytes": 13804,
+      "sha256": "9e3143bb38fdcd573401f93da9c82c97dd9c25df152ae49a912160e794adfb99",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.43461284041404724,
+      "test_mae": 0.42679721117019653
+    },
+    {
+      "log": "logs/wofilter_etth1_96_s2022_20261223_155633.log",
+      "bytes": 13802,
+      "sha256": "b748f3e9e9f4e7a1f762d458332f24c270b5d2646f672c4cbe52411084b089fe",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.37878772616386414,
+      "test_mae": 0.3945530354976654
+    },
+    {
+      "log": "logs/wofilter_etth1_192_s2022_20261223_155854.log",
+      "bytes": 13822,
+      "sha256": "ccbbf7b49b187e6722d2b97da7234f2c57ebf0f68285e184f990ceaf228579e3",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.4295579493045807,
+      "test_mae": 0.42596733570098877
+    },
+    {
+      "log": "logs/dlinear_etth1_96_s2022_20261223_160125.log",
+      "bytes": 13736,
+      "sha256": "4d113009cf6a493f86fdd4eda1ca4938c026f3463f46f3d51b01b7dd0b794883",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.38818952441215515,
+      "test_mae": 0.4021449685096741
+    },
+    {
+      "log": "logs/dlinear_etth1_192_s2022_20261223_160149.log",
+      "bytes": 13748,
+      "sha256": "11dd5ac1a3a25fe1d6007b3d63d2c55caad55810b4b9086c94c43aefe218dc38",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.43770328164100647,
+      "test_mae": 0.43246087431907654
+    },
+    {
+      "log": "logs/timefilter_etth1_96_s2023_20261223_160214.log",
+      "bytes": 13792,
+      "sha256": "4bf2cb540a4c554a50360c6c4ab6235629e5953cf8cf5e8c81d85213bcb8f1f3",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.3723062574863434,
+      "test_mae": 0.3965857923030853
+    },
+    {
+      "log": "logs/timefilter_etth1_192_s2023_20261223_160516.log",
+      "bytes": 13788,
+      "sha256": "ec65d1392a598e3dd15b72a2a4bfae9c655a8bf1b16295fff800e8c5eba32887",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.4201335906982422,
+      "test_mae": 0.4249902665615082
+    },
+    {
+      "log": "logs/wofilter_etth1_96_s2023_20261223_160832.log",
+      "bytes": 13820,
+      "sha256": "9f08743a2beeedf9f1cf2597729c1bbdc9be562b7e85a3227c5917884e882dc4",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.38107120990753174,
+      "test_mae": 0.3978017568588257
+    },
+    {
+      "log": "logs/wofilter_etth1_192_s2023_20261223_161109.log",
+      "bytes": 13830,
+      "sha256": "acc850b834a0e180a2e050a1b833d9d4461e772f631d1df1e6f712b420eee536",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.435030460357666,
+      "test_mae": 0.4302973449230194
+    },
+    {
+      "log": "logs/dlinear_etth1_96_s2023_20261223_161347.log",
+      "bytes": 13732,
+      "sha256": "bffecd72764d02c830a51089d492066cd5bb1058dea187050842ee9892756749",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.3879781663417816,
+      "test_mae": 0.40200522541999817
+    },
+    {
+      "log": "logs/dlinear_etth1_192_s2023_20261223_161408.log",
+      "bytes": 13740,
+      "sha256": "811865b4ed9b5bbc129805d303dc2a2694146e9417c1cbb233d55434c09b35a3",
+      "expected_epochs": 10,
+      "observed_epochs": 10,
+      "final_test_metrics_match_result_file": true,
+      "test_mse": 0.43775421380996704,
+      "test_mae": 0.432474821805954
+    }
+  ]
+}

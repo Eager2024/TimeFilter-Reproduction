@@ -1,74 +1,88 @@
 # TimeFilter-Reproduction
 
-> ICML 2025 主会论文 **TimeFilter: Patch-Specific Spatial-Temporal Graph Filtration for Time Series Forecasting**（PMLR 267, `arXiv:2501.13041v2`）的复现、消融、基线对照与深度分析代码仓库。  
-> 官方代码仓库：<https://github.com/TROUBADOUR000/TimeFilter>  
-> 本仓库基于官方开源代码进行最小化、可审计的工程修改（修复随机种子硬编码 bug、新增消融开关与 `DLinear` 基线、补齐预测值/路由统计保存与复现脚本）。
+ICML 2025 论文 [TimeFilter: Patch-Specific Spatial-Temporal Graph Filtration for Time Series Forecasting](https://arxiv.org/abs/2501.13041) 的课程复现。官方代码：https://github.com/TROUBADOUR000/TimeFilter
 
-## 1. 环境配置
+本组只复现 ETTh1，输入长度 96，预测长度 96 和 192。Traffic、Electricity、PEMS 不做。
 
-- 实际实验环境：Windows 11 / NVIDIA GeForce RTX 4060 Laptop GPU (8 GB) / Python 3.10 / PyTorch `2.5.1+cu121` / NumPy `2.2.5` / Pandas `2.3.3` / SciPy `1.15.3` / scikit-learn `1.7.1` / Matplotlib `3.10.9`。
-- 完整依赖已导出至本目录：
-  - `environment.yml`（Conda 环境导出）
-  - `requirements_repro.txt`（Pip 精确版本冻结）
-  - `requirements.txt`（官方仓库原始依赖列表）
+## 环境
 
-## 2. 数据准备
+本机实际环境（2026-12-20）：
 
-使用 Autoformer / iTransformer 标准版 `ETTh1.csv`（17,420 小时采样，7 变量 `HUFL, HULL, MUFL, MULL, LUFL, LULL, OT`，来源：<https://github.com/zhouhaoyi/ETDataset>），放置于：
+| 项目 | 值 |
+| --- | --- |
+| GPU | NVIDIA GeForce RTX 5060 Laptop GPU，8151 MiB |
+| Driver | 616.56 |
+| Python | 3.10.22，conda 环境 `timefilter` |
+| PyTorch | 2.11.0+cu128 |
+| CUDA（PyTorch 编译版本） | 12.8 |
+| cuDNN | 91900 |
+| numpy / pandas / scikit-learn | 1.26.4 / 2.2.3 / 1.5.2 |
+| 随机种子 | 2021 / 2022 / 2023，通过 `--fix_seed` 设置（默认 2021） |
+| DataLoader | `num_workers=0`（Windows） |
 
-```text
-data/ETTh1.csv
+官方仓库写的是 `torch==2.3.1`。RTX 50 系列需要 CUDA 12.8 的 PyTorch，因此本机改用 `2.11.0+cu128`。其余训练超参按官方 `scripts/ETTh1.sh`：`seq_len=96`，`e_layers=2`，`d_model=128`，`d_ff=256`，`batch_size=32`，`train_epochs=10`，`learning_rate=1e-4`，`patch_len=2`，`dropout=0.8`，`pos=0`，`itr=1`。
+
+```powershell
+conda create -n timefilter python=3.10
+conda activate timefilter
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements.txt
+pip install patool
 ```
 
-## 3. 相对官方代码的关键修改
+## 数据
 
-1. **修复随机种子硬编码 bug（`run.py`）**：官方 `run.py` 在 `argparse` 之前硬编码 `fix_seed = 2021`，命令行 `--seed` 未作用于主训练路径。现已在解析参数后调用 `set_seed(args.seed, deterministic=args.deterministic)` 统一设置 `random`、`numpy`、`torch`、`torch.cuda`，并在 `setting` 字符串中加入 `_s{seed}` 防止多种子结果互相覆盖。
-2. **新增消融与分析参数（`run.py`, `models/TimeFilter.py`, `layers/TimeFilter_layers.py`, `exp/exp_long_term_forecasting.py`）**：
-   - `--disable_filter`：跳过 PSF 过滤模块（等价于 `--filter_mode none`），保留 STC 阶段 `k-NN` 建图，对齐原文表 11 的 `w/o Filter`。
-   - `--disable_moe_loss`：将 MoE 辅助损失权重置为 `0.0`（官方默认 `0.05`），对齐原文表 11 的 `w/o L_imp&dyn`。
-   - `--filter_mode {psf, none, static, topk, randomk}`：支持 `Static Routing`（Top-1）等对比实验。
-   - `--save_preds`：取消注释并保存 `input.npy`, `pred.npy`, `true.npy`, `metrics.npy`，支持独立重算指标与画图。
-   - `--save_routing`：在测试集推理阶段记录每层 MoE 路由概率、选中过滤器组合计数与首样本过滤前后邻接矩阵，用于补齐原文图 4 缺失的 ETTh1 过滤器热力图。
-   - `--early_stop`：官方 `utils/tools.py` 中注释掉了早停判断（实际每个 epoch 都保存 checkpoint，等效使用最后一个 epoch）；默认保持官方行为以忠实复现 TimeFilter，仅在标准 `DLinear` 基线上显式开启早停。
-3. **新增标准基线（`models/DLinear.py`, `exp/exp_basic.py`）**：按 LTSF-Linear / Time-Series-Library 实现标准 `DLinear`（`moving_avg=25`, `lr=0.005`, `lradj=type1`, `early_stop=True`），复用完全一致的 `ETTh1.csv` 数据划分与评价口径。
-4. **兼容性微调**：`utils/tools.py` 中 `np.Inf` 改为 `np.inf`（适配 NumPy 2.x）；`data_provider/data_loader.py` 中 `drop(['date'], 1)` 改为 `drop(['date'], axis=1)`（适配 Pandas 2.x）；对非 ETTh1 所需的可选依赖（`sktime`, `patoolib`, `tqdm`）增加 `try/except ImportError` 保护。
+`data/ETTh1.csv`
 
-## 4. 一键运行命令
+- 来源：HuggingFace `thuml/Time-Series-Library` 的 `ETT-small/ETTh1.csv`
+- 大小：2,607,078 字节
+- SHA256：`AAF53BECAD03AD8A7E93CF96452244F423480DF960D769E12D66D4A5C570DDB0`
 
-在 `03_代码/TimeFilter-Reproduction` 目录下运行（以 `pytorch_env` 的 Python 为例）：
+官方 README 给出的下载入口是 iTransformer 的 Google Drive 数据包。ETTh1 为小时级采样。
 
-```bash
-# 1. 随机种子独立性与可复现性冒烟验证（1 epoch）
-python scripts/run_experiments.py --suite seed_verify
+## 运行
 
-# 2. 受控效率基准测试（同设备 batch_size=32, 含回看窗口显存缩放测试）
-python scripts/benchmark_efficiency.py
+先用 1 个 epoch 确认能写出 checkpoint 和指标，再跑完整实验：
 
-# 3. TimeFilter 主实验（ETTh1, L=96, T={96,192,336,720} x 3 seeds）
-python scripts/run_experiments.py --suite main --horizons 96 192 336 720 --seeds 2021 2022 2023
-
-# 4. 核心消融实验（w/o Filter & w/o L_imp&dyn, 全 4 步长 x 3 seeds）
-python scripts/run_experiments.py --suite ablation --ablations Abl_woFilter Abl_woMoELoss --horizons 96 192 336 720 --seeds 2021 2022 2023
-
-# 5. Static Routing 对照验证（Top-1, T={96,192}, seed=2021）
-python scripts/run_experiments.py --suite ablation --ablations Abl_StaticRoute --horizons 96 192 --seeds 2021
-
-# 6. DLinear 基线对照（全 4 步长 x 3 seeds）
-python scripts/run_experiments.py --suite baseline --horizons 96 192 336 720 --seeds 2021 2022 2023
-
-# 7. 回看窗口长度敏感性扩展实验（L={48,192,336,512}, T=96, seed=2021）
-python scripts/run_experiments.py --suite lookback --seeds 2021
-
-# 8. 独立重算核验、统计检验与汇总表导出
-python scripts/aggregate_and_verify.py
-
-# 9. 生成全套高清图表（300 DPI PNG + 矢量 PDF，输出至 ../../04_实验记录/figures/）
-python scripts/plot_figures.py
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_etth1.ps1 -Stage smoke
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_etth1.ps1 -Stage main
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_etth1.ps1 -Stage ablation
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_etth1.ps1 -Stage dlinear
 ```
 
-## 5. 输出说明
+脚本的 `-Seeds` 默认只跑 `@(2021)`。补跑三个种子时显式传入新的种子（2021 的结果沿用 2026-12-20 的记录）：
 
-- `results/<setting>/run_meta.json`：完整运行配置、软硬件环境、模型参数量、初始化权重 SHA-256、逐轮 loss、训练耗时、ms/iter、峰值显存（MB）与最终测试指标。
-- `results/<setting>/{input,pred,true,metrics}.npy`：测试集原始数组，供独立重算指标与绘图。
-- `results/<setting>/routing_stats.npz`：测试集 MoE 路由统计与首样本邻接矩阵稀疏化快照。
-- `../../04_实验记录/`：汇总 CSV/JSON/Markdown、原始日志、效率基准 JSON、随机种子验证 JSON 与全部图表。
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& './scripts/run_etth1.ps1' -Stage all -Seeds 2022,2023"
+python scripts/summarize_seeds.py --csv seed_results.csv
+```
+
+追加种子用 setting `Exp_s2022` / `Exp_s2023` 标记，日志名也带 `_s2022` / `_s2023`，不会覆盖原有 2021 结果。`--fix_seed` 在建模前设置 Python / NumPy / PyTorch 随机种子。日志写到 `logs/`，测试集 MSE/MAE 同时追加到 `result_long_term_forecast.txt`；逐种子结果另存为 `seed_results.csv`。
+
+w/o Filter 对应论文表 11：建图之后跳过分片过滤，命令行加 `--disable_filter 1`。DLinear 使用同一数据划分，训练循环与 TimeFilter 相同（10 epoch，学习率 `1e-4`，cosine 调度），`moving_avg=25`。
+
+## 本组结果（三个种子）
+
+ETTh1，输入长度 96，预测长度 96 / 192，10 epoch。每个设置都用种子 2021、2022、2023 各跑 1 次（共 18 次正式测试）。下表是 test MSE / MAE 的 3 种子均值 ± 样本标准差（ddof=1）；Δ = 本组均值 − 原文。原文来自论文 Table 8（TimeFilter、DLinear）和 Table 11（w/o Filter）。
+
+| 设置 | T | 原文 MSE | 原文 MAE | 本组 MSE（mean ± SD） | 本组 MAE（mean ± SD） | ΔMSE | ΔMAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| TimeFilter | 96 | 0.370 | 0.394 | 0.3740 ± 0.0059 | 0.3954 ± 0.0016 | +0.0040 | +0.0014 |
+| TimeFilter | 192 | 0.413 | 0.420 | 0.4223 ± 0.0114 | 0.4240 ± 0.0035 | +0.0093 | +0.0040 |
+| w/o Filter | 96 | 0.379 | 0.398 | 0.3792 ± 0.0017 | 0.3962 ± 0.0016 | +0.0002 | -0.0018 |
+| w/o Filter | 192 | 0.431 | 0.429 | 0.4313 ± 0.0033 | 0.4274 ± 0.0025 | +0.0003 | -0.0016 |
+| DLinear | 96 | 0.397 | 0.412 | 0.3881 ± 0.0001 | 0.4020 ± 0.0001 | -0.0089 | -0.0100 |
+| DLinear | 192 | 0.446 | 0.441 | 0.4378 ± 0.0001 | 0.4326 ± 0.0002 | -0.0082 | -0.0084 |
+
+- TimeFilter 的三种子均值略差于论文：T=96 的 MSE / MAE 高 1.09% / 0.35%，T=192 高 2.26% / 0.94%，整体仍在种子波动范围附近。
+- T=96、T=192 的 MSE 和 MAE 四个均值排序都是 TimeFilter < w/o Filter < DLinear，与论文点估计的排序一致；但 TimeFilter 与 w/o Filter 在 T=96 的差距较小、种子间有重叠。
+- w/o Filter 与原文最接近（四个指标相对差异 ≤0.45%）。
+- DLinear 三种子均值比原文低 1.84%–2.42%，而种子间 SD 只有 0.0001–0.0002，是系统性差异而非随机波动。本复现的 DLinear 使用与 TimeFilter 相同的 10 epoch 训练循环，可能不等同于原文 baseline 的训练设置。
+- 论文 Table 7 对 ETTh1 只报告 TimeFilter 在四个预测长度平均后的 std：MSE 0.420 ± 0.005、MAE 0.428 ± 0.003，没有单个预测长度的误差棒；上表是单个预测长度、3 个种子的样本 SD，不能直接逐格对齐，也不能把 n=3 的 SD 当作精确方差估计。
+
+逐种子的 18 次结果、完整日志、超参和墙钟见 `EXPERIMENT_LOG.md` 与 `seed_results.csv`。报告正文请直接引用这些运行记录，不要改数字去贴原文。
+
+## 交接入口
+
+成员 C（张铭伦）的个人快照说明见 [`README_member_C.md`](README_member_C.md)，个人复现日志见 [`附录C_复现日志_C张铭伦_1223.md`](附录C_复现日志_C张铭伦_1223.md)。环境证据、`results_summary/`、`figures/`、核验脚本和已知缺口也都在该说明中列明。本分支是完整快照，不是已合并到 `main` 的功能分支；所有正式训练的结果以原始日志和 `result_long_term_forecast.txt` 为准。
