@@ -24,13 +24,10 @@ from glob import glob
 import numpy as np
 import pandas as pd
 try:
-    import patoolib
+    import patoolib  # only needed for the M4 archive pipeline; unused by TimeFilter datasets
 except ImportError:
     patoolib = None
-try:
-    from tqdm import tqdm
-except ImportError:
-    tqdm = None
+from tqdm import tqdm
 import logging
 import os
 import pathlib
