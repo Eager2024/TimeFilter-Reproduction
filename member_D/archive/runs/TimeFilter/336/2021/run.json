@@ -1,0 +1,32 @@
+{
+  "model": "TimeFilter",
+  "h": 336,
+  "seed": 2021,
+  "n": 2545,
+  "mse": 0.44761672616004944,
+  "mae": 0.43883252143859863,
+  "seconds": 170.12981609998678,
+  "peak_mib": 1211.8623046875,
+  "ms_step": 57.53549949416858,
+  "data_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "date": "2026-12-17T16:27:05.056264+08:00",
+  "config": {
+    "task_name": "long_term_forecast",
+    "seq_len": 96,
+    "pred_len": 336,
+    "c_out": 7,
+    "enc_in": 7,
+    "d_model": 128,
+    "d_ff": 256,
+    "patch_len": 2,
+    "alpha": 0.1,
+    "top_p": 0.5,
+    "pos": 0,
+    "n_heads": 4,
+    "e_layers": 2,
+    "dropout": 0.8
+  }
+}

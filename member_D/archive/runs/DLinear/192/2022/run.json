@@ -1,0 +1,19 @@
+{
+  "model": "DLinear",
+  "h": 192,
+  "seed": 2022,
+  "n": 2689,
+  "mse": 0.4325244724750519,
+  "mae": 0.4249219596385956,
+  "seconds": 3.1244149999984074,
+  "peak_mib": 61.171875,
+  "ms_step": 1.122253893117886,
+  "data_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "date": "2026-12-17T15:57:33.349390+08:00",
+  "config": {
+    "kernel": 25
+  }
+}

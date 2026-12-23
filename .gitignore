@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+/member_D/data/
+/member_D/runs/
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+!member_D/train.log
