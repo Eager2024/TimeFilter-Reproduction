@@ -1,0 +1,21 @@
+{
+  "seed2021_run1": {
+    "init_sha256": "92af27b874ad1a4727acaa6bbcce2b46f84dc5351ab62b82eb539d8508220d2b",
+    "epoch1_train_loss": 0.5485919148292182,
+    "epoch1_time_s": 33.1052
+  },
+  "seed2021_run2": {
+    "init_sha256": "92af27b874ad1a4727acaa6bbcce2b46f84dc5351ab62b82eb539d8508220d2b",
+    "epoch1_train_loss": 0.5485919148292182,
+    "epoch1_time_s": 31.9254
+  },
+  "seed2022_run1": {
+    "init_sha256": "85eaeded063591e56780add01d1b44a86ecd9877edfeb1ff224ba13934d98829",
+    "epoch1_train_loss": 0.5398501722317821,
+    "epoch1_time_s": 32.5638
+  },
+  "same_seed_reproducible_init": true,
+  "diff_seed_independent_init": true,
+  "diff_seed_different_loss": true,
+  "all_checks_passed": true
+}
