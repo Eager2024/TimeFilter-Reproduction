@@ -15,7 +15,10 @@ order = [("ETTh1", "ETTh1", (0.420, 0.428)),
          ("ETTm1", "ETTm1", (0.377, 0.393)),
          ("ETTm2", "ETTm2", (0.272, 0.321)),
          ("Weather", "Weather", (0.239, 0.269)),
-         ("PEMS08", "PEMS08", (0.083, 0.186))]
+         ("Electricity", "Electricity", (0.158, 0.256)),
+         ("PEMS08", "PEMS08", (0.083, 0.186)),
+         ("PEMS03", "PEMS03", (0.084, 0.191)),
+         ("PEMS04", "PEMS04", (0.083, 0.186))]
 
 names, ours_mse, paper_mse, ours_mae, paper_mae = [], [], [], [], []
 for key, label, paper in order:
@@ -28,11 +31,11 @@ for key, label, paper in order:
 
 etts = ["ETTm1", "ETTm2", "ETTh1", "ETTh2"]
 if all(e in res for e in etts):
-    names.insert(5, "ETT avg")
-    ours_mse.insert(5, sum(res[e]["avg_L96"]["mse"] for e in etts) / 4)
-    paper_mse.insert(5, 0.358)
-    ours_mae.insert(5, sum(res[e]["avg_L96"]["mae"] for e in etts) / 4)
-    paper_mae.insert(5, 0.385)
+    names.insert(4, "ETT avg")
+    ours_mse.insert(4, sum(res[e]["avg_L96"]["mse"] for e in etts) / 4)
+    paper_mse.insert(4, 0.358)
+    ours_mae.insert(4, sum(res[e]["avg_L96"]["mae"] for e in etts) / 4)
+    paper_mae.insert(4, 0.385)
 
 x = np.arange(len(names))
 w = 0.36
