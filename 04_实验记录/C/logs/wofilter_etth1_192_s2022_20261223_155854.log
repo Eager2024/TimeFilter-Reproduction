@@ -1,0 +1,130 @@
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh1_96_192_woFilterModel:              TimeFilter          
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./data              
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            4                   e layers:           2                   
+  d layers:           1                   d FF:               256                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.8                 
+  Embed:              timeF               Activation:         gelu                
+  Output Attention:   0                   
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Fix Seed:           2022                
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                Exp_s2022           Loss:               MSE                 
+  Lradj:              cosine              Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+>>>>>>>start training : long_term_forecast_ETTh1_96_192_woFilter_TimeFilter_ETTh1_ftM_sl96_ll48_pl192_dm128_nh4_el2_dl1_df256_fc3_ebtimeF_dtTrue_Exp_s2022_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8353
+val 2689
+test 2689
+	iters: 100, epoch: 1 | loss: 0.4425640
+	speed: 0.0647s/iter; left time: 163.1229s
+	iters: 200, epoch: 1 | loss: 0.4421289
+	speed: 0.0350s/iter; left time: 84.7950s
+Epoch: 1 cost time: 9.653937101364136
+Epoch: 1, Steps: 262 | Train Loss: 0.4462600 Vali Loss: 1.0106679 Test Loss: 0.4408417
+Validation loss decreased (inf --> 1.010668).  Saving model ...
+Updating learning rate to 9.755282581475769e-05
+	iters: 100, epoch: 2 | loss: 0.3831785
+	speed: 0.0903s/iter; left time: 204.0028s
+	iters: 200, epoch: 2 | loss: 0.4823490
+	speed: 0.0394s/iter; left time: 85.1667s
+Epoch: 2 cost time: 9.918817281723022
+Epoch: 2, Steps: 262 | Train Loss: 0.4211758 Vali Loss: 1.0220851 Test Loss: 0.4473251
+Validation loss decreased (1.010668 --> 1.022085).  Saving model ...
+Updating learning rate to 9.045084971874738e-05
+	iters: 100, epoch: 3 | loss: 0.4336500
+	speed: 0.0894s/iter; left time: 178.4367s
+	iters: 200, epoch: 3 | loss: 0.4772724
+	speed: 0.0360s/iter; left time: 68.2409s
+Epoch: 3 cost time: 9.428463220596313
+Epoch: 3, Steps: 262 | Train Loss: 0.4165195 Vali Loss: 1.0197966 Test Loss: 0.4347886
+Validation loss decreased (1.022085 --> 1.019797).  Saving model ...
+Updating learning rate to 7.938926261462366e-05
+	iters: 100, epoch: 4 | loss: 0.4839128
+	speed: 0.0887s/iter; left time: 153.9696s
+	iters: 200, epoch: 4 | loss: 0.3921250
+	speed: 0.0357s/iter; left time: 58.3698s
+Epoch: 4 cost time: 9.331266164779663
+Epoch: 4, Steps: 262 | Train Loss: 0.4130292 Vali Loss: 1.0153112 Test Loss: 0.4416488
+Validation loss decreased (1.019797 --> 1.015311).  Saving model ...
+Updating learning rate to 6.545084971874738e-05
+	iters: 100, epoch: 5 | loss: 0.4177658
+	speed: 0.0897s/iter; left time: 132.1555s
+	iters: 200, epoch: 5 | loss: 0.3958148
+	speed: 0.0440s/iter; left time: 60.4125s
+Epoch: 5 cost time: 10.810256242752075
+Epoch: 5, Steps: 262 | Train Loss: 0.4101523 Vali Loss: 1.0236782 Test Loss: 0.4331437
+Validation loss decreased (1.015311 --> 1.023678).  Saving model ...
+Updating learning rate to 5e-05
+	iters: 100, epoch: 6 | loss: 0.4208535
+	speed: 0.1064s/iter; left time: 128.8742s
+	iters: 200, epoch: 6 | loss: 0.4932308
+	speed: 0.0435s/iter; left time: 48.2939s
+Epoch: 6 cost time: 11.45469617843628
+Epoch: 6, Steps: 262 | Train Loss: 0.4069983 Vali Loss: 1.0107017 Test Loss: 0.4307711
+Validation loss decreased (1.023678 --> 1.010702).  Saving model ...
+Updating learning rate to 3.4549150281252636e-05
+	iters: 100, epoch: 7 | loss: 0.3821250
+	speed: 0.1042s/iter; left time: 98.9077s
+	iters: 200, epoch: 7 | loss: 0.3346687
+	speed: 0.0431s/iter; left time: 36.5521s
+Epoch: 7 cost time: 11.230498313903809
+Epoch: 7, Steps: 262 | Train Loss: 0.4047793 Vali Loss: 1.0193292 Test Loss: 0.4382305
+Validation loss decreased (1.010702 --> 1.019329).  Saving model ...
+Updating learning rate to 2.061073738537635e-05
+	iters: 100, epoch: 8 | loss: 0.4479038
+	speed: 0.1041s/iter; left time: 71.5397s
+	iters: 200, epoch: 8 | loss: 0.4195342
+	speed: 0.0438s/iter; left time: 25.7278s
+Epoch: 8 cost time: 11.44787335395813
+Epoch: 8, Steps: 262 | Train Loss: 0.4024421 Vali Loss: 1.0173663 Test Loss: 0.4330406
+Validation loss decreased (1.019329 --> 1.017366).  Saving model ...
+Updating learning rate to 9.549150281252633e-06
+	iters: 100, epoch: 9 | loss: 0.3732207
+	speed: 0.1045s/iter; left time: 44.4268s
+	iters: 200, epoch: 9 | loss: 0.3581130
+	speed: 0.0431s/iter; left time: 14.0019s
+Epoch: 9 cost time: 11.263608932495117
+Epoch: 9, Steps: 262 | Train Loss: 0.4011475 Vali Loss: 1.0265901 Test Loss: 0.4294026
+Validation loss decreased (1.017366 --> 1.026590).  Saving model ...
+Updating learning rate to 2.4471741852423237e-06
+	iters: 100, epoch: 10 | loss: 0.4062899
+	speed: 0.1040s/iter; left time: 16.9486s
+	iters: 200, epoch: 10 | loss: 0.3592299
+	speed: 0.0442s/iter; left time: 2.7833s
+Epoch: 10 cost time: 11.204456329345703
+Epoch: 10, Steps: 262 | Train Loss: 0.4016523 Vali Loss: 1.0267158 Test Loss: 0.4309839
+Validation loss decreased (1.026590 --> 1.026716).  Saving model ...
+Updating learning rate to 0.0
+>>>>>>>testing : long_term_forecast_ETTh1_96_192_woFilter_TimeFilter_ETTh1_ftM_sl96_ll48_pl192_dm128_nh4_el2_dl1_df256_fc3_ebtimeF_dtTrue_Exp_s2022_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2689
+mse:0.4295579493045807, mae:0.42596733570098877
