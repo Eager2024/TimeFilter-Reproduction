@@ -1,0 +1,65 @@
+=== NVIDIA-SMI ===
+Tue Dec 22 23:05:55 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 617.42                 KMD Version: 617.42        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 ...  WDDM  |   00000000:01:00.0  On |                  N/A |
+| N/A   63C    P0             18W /  120W |    2698MiB /   8188MiB |     31%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4056    C+G   ...deepseek\DeepSeek Harness.exe      N/A      |
+|    0   N/A  N/A            5512    C+G   ...em_tray\lghub_system_tray.exe      N/A      |
+|    0   N/A  N/A            6176    C+G   C:\Windows\explorer.exe               N/A      |
+|    0   N/A  N/A            8928    C+G   ...\cef.win64\steamwebhelper.exe      N/A      |
+|    0   N/A  N/A           10512    C+G   ...2txyewy\CrossDeviceResume.exe      N/A      |
+|    0   N/A  N/A           10556    C+G   D:\QQ\QQ.exe                          N/A      |
+|    0   N/A  N/A           11320    C+G   D:\QQ\QQ.exe                          N/A      |
+|    0   N/A  N/A           15384    C+G   ...lpaper_engine\wallpaper32.exe      N/A      |
+|    0   N/A  N/A           15452    C+G   ...em32\ApplicationFrameHost.exe      N/A      |
+|    0   N/A  N/A           15680    C+G   ...ows\System32\NahimicSvc64.exe      N/A      |
+|    0   N/A  N/A           17124    C+G   ...4__w2gh52qy24etm\Nahimic3.exe      N/A      |
+|    0   N/A  N/A           17976    C+G   ..._cw5n1h2txyewy\SearchHost.exe      N/A      |
+|    0   N/A  N/A           17996    C+G   ...y\StartMenuExperienceHost.exe      N/A      |
+|    0   N/A  N/A           20756    C+G   D:\Weixin\Weixin.exe                  N/A      |
+|    0   N/A  N/A           21336    C+G   ...xyewy\ShellExperienceHost.exe      N/A      |
+|    0   N/A  N/A           22756    C+G   ....0.4402.72\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A           24916    C+G   D:\Weixin\Weixin.exe                  N/A      |
+|    0   N/A  N/A           24996    C+G   ...vity\Unlocked\Antigravity.exe      N/A      |
+|    0   N/A  N/A           25824    C+G   ...5n1h2txyewy\TextInputHost.exe      N/A      |
+|    0   N/A  N/A           25840    C+G   ...ns\RadiumWMPF\WeChatAppEx.exe      N/A      |
+|    0   N/A  N/A           28200    C+G   ...Chrome\Application\chrome.exe      N/A      |
+|    0   N/A  N/A           28888    C+G   ....0.4402.72\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A           31396    C+G   ...t\Edge\Application\msedge.exe      N/A      |
+|    0   N/A  N/A           33920    C+G   ...onsoftware\RadeonSoftware.exe      N/A      |
+|    0   N/A  N/A           34556    C+G   ...adeonsoftware\AMDRSSrcExt.exe      N/A      |
+|    0   N/A  N/A           38708    C+G   ...ns\RadiumWMPF\WeChatAppEx.exe      N/A      |
+|    0   N/A  N/A           41212    C+G   ...vity\Unlocked\Antigravity.exe      N/A      |
+|    0   N/A  N/A           41472    C+G   ...deepseek\DeepSeek Harness.exe      N/A      |
+|    0   N/A  N/A           42280    C+G   E:\Programm files\oopz\oopz.exe       N/A      |
+|    0   N/A  N/A           42700    C+G   ...indows\System32\ShellHost.exe      N/A      |
+|    0   N/A  N/A           48452    C+G   ...ice\root\Office16\WINWORD.EXE      N/A      |
+|    0   N/A  N/A           49412    C+G   ...vity\Unlocked\Antigravity.exe      N/A      |
++-----------------------------------------------------------------------------------------+
+
+=== Python & Deep Learning Stack (pytorch_env) ===
+OS: Windows-10-10.0.26300-SP0
+Python: 3.10.22 | packaged by Anaconda, Inc. | (main, Oct 29 2026, 20:28:38) [MSC v.1942 64 bit (AMD64)]
+torch: 2.5.1+cu121
+cuda_version: 12.1
+cuda_available: True
+device_name: NVIDIA GeForce RTX 4060 Laptop GPU
+numpy: 2.2.5
+pandas: 2.3.3
+scipy: 1.15.3
+scikit-learn: 1.7.1
+matplotlib: 3.10.9

@@ -1,0 +1,10 @@
+https://github.com/Eager2024/TimeFilter-Reproduction
+650a737372c19247071824ec450e87d19bbd9205 2026-12-23 houd-bjtu member/b-houdesheng-full feat(member-b): upload full reproduction code, logs and results
+229fceddc96787a6f8626c66b6b27debd45aa212 2026-12-23 Eager2024 member/a-huzhengyi-full feat(member-a): upload full reproduction code, logs and results
+c0e858c70e0e24a1dce1bcda16664f883348bc8c 2026-12-23 shoulike123 member/c-zhangminglun-full feat(member-c): upload full reproduction code, logs and results
+bd57d33aa88b9f00eb053a7da62ef228d0172c3f 2026-12-22 Eager2024 HEAD -> main Add files via upload
+afeedc097814cb99cc08160410d1ba3ab2124e62 2026-12-22 Eager2024  Add files via upload
+59a5be193c5d0f8ba9ae962967c9fad52a838be2 2026-12-22 Eager2024  Add files via upload
+ac3296b70db4d22bbf5d5761c3cc67470b078bb5 2026-12-20 Slyphy feat/eval-viz docs: streamline evaluation README and retain upstream reference
+4a4ec737bb0efee994b03b42ddb811392fbf80dc 2026-12-20 Slyphy  feat: validate ETTh1 results and visualize forecast errors and filter routing
+676d5d533e7451150f1de21535d7799a8846d5f6 2026-12-15 Eager2024  Initial commit
