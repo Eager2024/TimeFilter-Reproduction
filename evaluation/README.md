@@ -1,14 +1,14 @@
 # 成员 D · ETTh1 结果核验与可视化
 
-从项目根目录运行。分析只读取已结束的实验，不会修改预测文件或重新训练。
+在 independent_D 目录中运行，先完成训练生成 runs 下的预测和权重。分析只读取已结束的实验，不会修改预测文件或重新训练。
 
 ```powershell
-python evaluation/test_analysis.py
-python evaluation/analyze.py
-python evaluation/routes.py
+python ../evaluation/test_analysis.py
+python ../evaluation/analyze.py
+python ../evaluation/routes.py
 ```
 
-汇总只依赖 NumPy、Matplotlib。路由分析另需 PyTorch、CUDA、与训练时一致的官方 TimeFilter 模型及检查点。正式 30 组全部跑完后使用 `python evaluation/analyze.py --require-all`，会验证所有组合齐全。每次执行覆盖 outputs/ 下同名图表。
+汇总只依赖 NumPy、Matplotlib。路由分析另需 PyTorch、CUDA、与训练时一致的官方 TimeFilter 模型及检查点。正式 30 组全部跑完后使用 `python ../evaluation/analyze.py --require-all`，会验证所有组合齐全。每次执行覆盖 outputs/ 下同名图表。
 
 ## 输入约定
 
@@ -31,4 +31,4 @@ python evaluation/routes.py
 
 主指标比对 arXiv 2501.13041v2 表 8 和表 11。表 4 的 ETTh1 汇总与附录不一致。标准差使用 ddof=1，单种子留空。重叠预测窗口并非独立观测，不用窗口数量推断显著性。曲线固定种子 2021 的首个测试窗口，分布图使用该种子全部窗口。过滤器顺序按官方 _get_mask() 为 Spatial、Temporal、Joint。路由脚本独立检查累积概率阈值选择，并对照保存的预测，最大绝对差超过 0.0001 则中止。
 
-源码依据：[TimeFilter](https://github.com/TROUBADOUR000/TimeFilter/tree/dffde87e4fff0fdeeebbacde03dc1e432e15b3a1)。
+源码依据：[TimeFilter](https://github.com/TROUBADOUR000/TimeFilter/tree/dffde87e4fff0fdeeebbacde03dc1e432e15b3a1)。工具由 Codex 辅助实现，使用者应核查结果与贡献记录。

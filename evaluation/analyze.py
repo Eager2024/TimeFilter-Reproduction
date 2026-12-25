@@ -1,4 +1,4 @@
-"""Run from project root: python evaluation/analyze.py [--require-all]."""
+"""Run from project root: python ../evaluation/analyze.py [--require-all]."""
 import argparse, csv, hashlib, json
 from pathlib import Path
 from collections import defaultdict
