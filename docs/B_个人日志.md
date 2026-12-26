@@ -1,7 +1,7 @@
 # 附录 C · 个人复现日志（成员 B 侯德盛）
 
 - 成员：B / 侯德盛（houdesheng）
-- 学号：待本人确认
+- 学号：24331061
 - GitHub 账号：`houd-bjtu`
 - 个人分支：`member/b-houdesheng-full`
 - 日期：2026-12-23
