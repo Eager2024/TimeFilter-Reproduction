@@ -1,10 +1,35 @@
 https://github.com/Eager2024/TimeFilter-Reproduction
-650a737372c19247071824ec450e87d19bbd9205 2026-12-23 houd-bjtu member/b-houdesheng-full feat(member-b): upload full reproduction code, logs and results
-229fceddc96787a6f8626c66b6b27debd45aa212 2026-12-23 Eager2024 member/a-huzhengyi-full feat(member-a): upload full reproduction code, logs and results
-c0e858c70e0e24a1dce1bcda16664f883348bc8c 2026-12-23 shoulike123 member/c-zhangminglun-full feat(member-c): upload full reproduction code, logs and results
-bd57d33aa88b9f00eb053a7da62ef228d0172c3f 2026-12-22 Eager2024 HEAD -> main Add files via upload
-afeedc097814cb99cc08160410d1ba3ab2124e62 2026-12-22 Eager2024  Add files via upload
-59a5be193c5d0f8ba9ae962967c9fad52a838be2 2026-12-22 Eager2024  Add files via upload
-ac3296b70db4d22bbf5d5761c3cc67470b078bb5 2026-12-20 Slyphy feat/eval-viz docs: streamline evaluation README and retain upstream reference
-4a4ec737bb0efee994b03b42ddb811392fbf80dc 2026-12-20 Slyphy  feat: validate ETTh1 results and visualize forecast errors and filter routing
-676d5d533e7451150f1de21535d7799a8846d5f6 2026-12-15 Eager2024  Initial commit
+# 远端分支快照（2026-12-26）：git ls-remote / origin 跟踪分支
+229fceddc96787a6f8626c66b6b27debd45aa212 refs/heads/member/a-huzhengyi-full
+92ff93154c811bdcbc2b0e596d43293623cce908 refs/heads/exp/ablation-baseline
+0416b1b589280f51a2638af2398eb4bd18230ff9 refs/heads/member/b-houdesheng-full
+c0e858c70e0e24a1dce1bcda16664f883348bc8c refs/heads/member/c-zhangminglun-full
+df0e60d81d554d0a0c0dd34bf03851690777c428 refs/heads/member/d-jiajiateng-full
+dc0b47bc0787073701cf6e040d8d0a30775afbe8 refs/heads/feat/env-docs
+4927887e99598e9b826552ffe9dd61365b28bdae refs/heads/feat/eval-viz
+cc548835ca0102bddcbc57db59f00a355d6e9cdb refs/heads/main
+56c589489e910ad76542d592a7e1a35b5b093901 refs/heads/exp/main-etth1
+
+# 提交历史（git log --all，含个人存档分支与已合并功能分支）
+cc548835ca0102bddcbc57db59f00a355d6e9cdb 2026-12-26 Eager2024 Merge pull request #4 from Eager2024/feat/eval-viz
+4927887e99598e9b826552ffe9dd61365b28bdae 2026-12-25 jiajiateng eval: add 130-run audit, cross-machine check, routing analysis and figures
+32f95ddba936b9f819e5edb6b4647333a4aff722 2026-12-25 jiajiateng Merge remote-tracking branch 'origin/main' into feat/eval-viz
+f4e138f23bdcaa174e5826e979241b2d57de773c 2026-12-26 Eager2024 Merge pull request #3 from Eager2024/exp/ablation-baseline
+92ff93154c811bdcbc2b0e596d43293623cce908 2026-12-25 shoulike123 feat(c): submit C ablation baseline and efficiency package
+1e5f8e4c433244b0e197828df488de07af98b31f 2026-12-25 Eager2024 Merge pull request #2 from Eager2024/exp/main-etth1
+56c589489e910ad76542d592a7e1a35b5b093901 2026-12-25 houd-bjtu exp: add run.py seed fix, main/lookback logs and 6-dataset extension_B
+e888364bac735d5afaffa862a594248283246e2d 2026-12-24 Eager2024 Merge pull request #1 from Eager2024/feat/env-docs
+dc0b47bc0787073701cf6e040d8d0a30775afbe8 2026-12-24 Eager2024 docs: add env configs, seed verification, data_provider/utils fixes and docs
+0416b1b589280f51a2638af2398eb4bd18230ff9 2026-12-24 houd-bjtu feat(member-b): add PEMS03, PEMS04 and Electricity reproduction results
+df0e60d81d554d0a0c0dd34bf03851690777c428 2026-12-23 jiajiateng Archive member D's 30 ETTh1 runs, evaluation scripts and figures
+650a737372c19247071824ec450e87d19bbd9205 2026-12-23 houd-bjtu feat(member-b): upload full reproduction code, logs and results
+229fceddc96787a6f8626c66b6b27debd45aa212 2026-12-23 Eager2024 feat(member-a): upload full reproduction code, logs and results
+c0e858c70e0e24a1dce1bcda16664f883348bc8c 2026-12-23 shoulike123 feat(member-c): upload full reproduction code, logs and results
+bd57d33aa88b9f00eb053a7da62ef228d0172c3f 2026-12-22 Eager2024 Add files via upload
+afeedc097814cb99cc08160410d1ba3ab2124e62 2026-12-22 Eager2024 Add files via upload
+59a5be193c5d0f8ba9ae962967c9fad52a838be2 2026-12-22 Eager2024 Add files via upload
+ac3296b70db4d22bbf5d5761c3cc67470b078bb5 2026-12-20 Slyphy docs: streamline evaluation README and retain upstream reference
+4a4ec737bb0efee994b03b42ddb811392fbf80dc 2026-12-20 Slyphy feat: validate ETTh1 results and visualize forecast errors and filter routing
+676d5d533e7451150f1de21535d7799a8846d5f6 2026-12-15 Eager2024 Initial commit
+
+# 说明：这是合并完成后的记录快照；后续仅修改文档的提交以 GitHub 为准。
