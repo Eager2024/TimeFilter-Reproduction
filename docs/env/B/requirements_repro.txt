@@ -48,7 +48,7 @@ nest-asyncio2==1.7.4
 networkx==3.7
 numpy==2.5.4
 opencv-python==5.0.0.93
-packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_1785888127/work
+packaging==26.3  # normalized from conda local build path; version per member/b-houdesheng-full:environment.yml
 pandas==3.1.1
 parso==0.8.7
 pillow==13.0.0
