@@ -20,7 +20,7 @@
 - **环境与依赖**：整理 RTX 4060 Laptop GPU、Python 3.10.22、PyTorch 2.5.1+cu121、CUDA 12.1 的环境记录，提交 `environment.yml`、`requirements_repro.txt`、`docs/env/A/`。
 - **代码与数据说明**：提交 `data_provider/`、`utils/` 的兼容性修改，以及 `data/README.md`、`assets/pipline.png`。修复内容涉及 NumPy 2.x 的 `np.Inf`、Pandas 2.x 的 `drop` 参数和未使用依赖导入。
 - **种子验证与实验记录**：归档 3 份种子验证日志、`04_实验记录/A/seed_verification.json` 和 `parameters.csv`。种子验证检查了同种子初始化的可复现性和不同种子的独立性。
-- **仓库文档与交接**：提交统一 `README.md`、`README_official.md` 及 `docs/`；整理个人完整存档分支，并按接力顺序提交、审核和合并 PR #1 至 #4。最终 `main` 为 `cc54883`，四项离线复核通过。
+- **仓库文档与交接**：提交统一 `README.md`、`README_official.md` 及 `docs/`；整理个人完整存档分支，并按接力顺序提交、审核和合并 PR #1 至 #4（`cc54883`），后续通过 PR #5（`aa00c3c`）、PR #6（`1aecdee`）补全成员记录与仓库来源快照，四项离线复核通过。
 
 ### 遇到的问题与处理
 

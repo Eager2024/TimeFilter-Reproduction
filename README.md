@@ -66,7 +66,7 @@ python scripts/plot_figures.py
 
 ## 扩展与独立验证
 
-- **B 的六数据集扩展**：代码位于 `extension_B/`，在 Bash 下运行 `repro_scripts/ETTh1.sh` 等六个脚本。B 的实验固定种子 2021，不适用主程序的多种子入口。B 的解释器、依赖和结果分别见 `docs/env/B/`、`04_实验记录/B/`。
+- **B 的六数据集扩展**：代码位于 `extension_B/`，在 Bash 下运行 `extension_B/repro_scripts/ETTh1.sh` 等六个脚本。B 的实验固定种子 2021，不适用主程序的多种子入口。B 的解释器、依赖和结果分别见 `docs/env/B/`、`04_实验记录/B/`。
 - **D 的独立复核**：代码与输出位于 `independent_D/`，统计和绘图工具位于 `evaluation/`；历史元数据在 `04_实验记录/D/`。独立训练生成的权重、数组与日志保留在本地，不进入本仓库。
 
 ## 版本与材料来源
