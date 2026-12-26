@@ -7,7 +7,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 成员编号 / 姓名 | B / 侯德盛（houdesheng） |
-| 学号 | 待本人确认 |
+| 学号 | 24331061 |
 | 组号 | 第 3 组 |
 | GitHub 账号 | `houd-bjtu` |
 | 个人完整存档分支 | `member/b-houdesheng-full` |
